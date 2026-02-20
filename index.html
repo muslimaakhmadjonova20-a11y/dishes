@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Cooked Meals</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 20px;
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: relative;
+    }
+
+    h1 {
+      margin: 0;
+    }
+
+    .toggle-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      background: #333;
+      color: white;
+      font-size: 14px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 30px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <button class="toggle-btn" onclick="toggleLanguage()">DE</button>
+  <h1 id="title">🍽️ My Cooked Meals</h1>
+  <p id="subtitle">A collection of my homemade dishes</p>
+</header>
+
+<div class="gallery">
+  <img src="IMG_4182 (2).jpg" alt="Meal 1">
+  <img src="IMG_4185 (2).jpg" alt="Meal 2">
+  <img src="IMG_4186 (2).jpg" alt="Meal 3">
+  <img src="IMG_4189 (2).jpg" alt="Meal 4">
+  <img src="IMG_4253 (2).jpg" alt="Meal 5">
+  <img src="IMG_4256 (2).jpg" alt="Meal 6">
+  <img src="IMG_4263 (2).jpg" alt="Meal 7">
+  <img src="IMG_4268 (2).jpg" alt="Meal 8">
+  <img src="IMG_4658 (2).jpg" alt="Meal 9">
+  <img src="photo_1_2026-02-20_22-21-40.jpg" alt="Meal 10">
+  <img src="photo_2_2026-02-20_22-21-40.jpg" alt="Meal 11">
+  <img src="photo_3_2026-02-20_22-21-40.jpg" alt="Meal 12">
+  <img src="photo_4_2026-02-20_22-21-40.jpg" alt="Meal 13">
+  <img src="photo_5_2026-02-20_22-21-40.jpg" alt="Meal 14">
+  <img src="photo_6_2026-02-20_22-21-40.jpg" alt="Meal 15">
+</div>
+
+<script>
+  let currentLang = "en";
+
+  function toggleLanguage() {
+    const title = document.getElementById("title");
+    const subtitle = document.getElementById("subtitle");
+    const button = document.querySelector(".toggle-btn");
+
+    if (currentLang === "en") {
+      title.textContent = "🍽️ Meine gekochten Gerichte";
+      subtitle.textContent = "Eine Sammlung meiner selbstgemachten Speisen";
+      button.textContent = "EN";
+      document.documentElement.lang = "de";
+      currentLang = "de";
+    } else {
+      title.textContent = "🍽️ My Cooked Meals";
+      subtitle.textContent = "A collection of my homemade dishes";
+      button.textContent = "DE";
+      document.documentElement.lang = "en";
+      currentLang = "en";
+    }
+  }
+</script>
+
+</body>
+</html>
